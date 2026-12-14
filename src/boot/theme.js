@@ -2,9 +2,8 @@ try {
   const p = JSON.parse(localStorage.getItem('planejador-financeiro-v1-prefs'));
   const sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   const effDark = p && p.theme === 'dark' ? true : (p && p.theme === 'light' ? false : sysDark);
-  const apple = !!(p && p.appleLook);
-  if (apple) document.documentElement.setAttribute('data-apple', 'true');
-  const effColor = apple ? (effDark ? '#000000' : '#f2f2f7') : (effDark ? '#17181b' : '#f3f6fc');
+  document.documentElement.setAttribute('data-apple', 'true');
+  const effColor = effDark ? '#000000' : '#f2f2f7';
   document.documentElement.style.colorScheme = effDark ? 'dark' : 'light';
   document.documentElement.style.backgroundColor = effColor;
   const tc = document.getElementById('metaThemeColor');

@@ -379,9 +379,11 @@ li.menu-open .item-menu{opacity:1;transform:translateY(0) scale(1);pointer-event
 .row span{display:flex;align-items:center;gap:6px;color:var(--muted);line-height:1.25}
 .row b{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:13px;font-size:13.5px}
 .seg-dot{width:7px;height:7px;border-radius:50%;background:var(--c,var(--muted));flex-shrink:0}
-.ring{width:64px;height:64px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;
-  background:color-mix(in srgb,var(--muted) 22%,transparent)}
-.ring-hole{width:40px;height:40px;border-radius:50%;background:var(--s2)}
+.ring{width:64px;height:64px;border-radius:50%;flex-shrink:0;
+  background:color-mix(in srgb,var(--muted) 22%,transparent);
+  -webkit-mask:radial-gradient(circle, transparent 19px, #000 20px);
+  mask:radial-gradient(circle, transparent 19px, #000 20px)}
+.ring-hole{display:none}
 .pos{color:var(--green)} .neg{color:var(--red)}
 
 
@@ -1709,7 +1711,7 @@ html[data-theme="dark"]:has(body.chat-open){
   }
 }
 
-/* Aparência Apple: só entra com o interruptor ligado */
+/* Aparência Apple: visual padrão do app */
 :root[data-apple="true"]{
   --bg:#f2f2f7;
   --bg2:#f2f2f7;

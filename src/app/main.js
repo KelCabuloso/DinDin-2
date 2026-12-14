@@ -217,7 +217,7 @@ const norm = arr => {
 function mk(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
 const isMobileDefault = window.matchMedia && window.matchMedia('(max-width: 680px)').matches;
-let items = [], prefs = {inEnd:true, outEnd:true, theme:'system', reduceMotion:false, pushEnabled:true, appleLook:false}, trash = [];
+let items = [], prefs = {inEnd:true, outEnd:true, theme:'system', reduceMotion:false, pushEnabled:true, appleLook:true}, trash = [];
 const pruneTrash = arr => {
   const cutoff = Date.now() - SEVEN_DAYS_MS;
   return (Array.isArray(arr) ? arr : []).filter(x => x && typeof x.deletedAt === 'number' && x.deletedAt >= cutoff);
@@ -227,6 +227,8 @@ try {
   const savedPrefs = JSON.parse(localStorage.getItem(PKEY));
   if (savedPrefs && typeof savedPrefs === 'object') prefs = Object.assign(prefs, savedPrefs);
 } catch(e) {}
+const appleStoredOff = prefs.appleLook !== true;
+prefs.appleLook = true;
 try { trash = pruneTrash(JSON.parse(localStorage.getItem(TKEY)) || []); } catch(e) {}
 let cards = [], cardPayments = {}, expandedCardGroups = new Set();
 try {
@@ -359,7 +361,8 @@ window.addEventListener('storage', e => {
     } catch(_) {}
   } else if (e.key === PKEY && e.newValue != null){
     try {
-      prefs = Object.assign({inEnd:false, outEnd:false, theme:'system', reduceMotion:false, appleLook:false}, JSON.parse(e.newValue));
+      prefs = Object.assign({inEnd:false, outEnd:false, theme:'system', reduceMotion:false, appleLook:true}, JSON.parse(e.newValue));
+      prefs.appleLook = true;
       applyTheme(prefs.theme);
       applyReduceMotion(prefs.reduceMotion);
       applyAppleLook(prefs.appleLook);
@@ -3608,7 +3611,7 @@ $('file').onchange = e => {
           reduceMotion: !!parsed.prefs.reduceMotion,
           pushEnabled: parsed.prefs.pushEnabled !== false
         });
-        if (typeof parsed.prefs.appleLook === 'boolean') prefs.appleLook = parsed.prefs.appleLook;
+        prefs.appleLook = true;
         savePrefs();
         applyTheme(prefs.theme);
         applyReduceMotion(prefs.reduceMotion);
@@ -4026,14 +4029,11 @@ function applyReduceMotion(enabled){
   if (cb) cb.checked = on;
 }
 
-function applyAppleLook(enabled){
-  const on = !!enabled;
-  if (on) document.documentElement.setAttribute('data-apple', 'true');
-  else document.documentElement.removeAttribute('data-apple');
-  const cb = $('optAppleLook');
-  if (cb) cb.checked = on;
+function applyAppleLook(){
+  document.documentElement.setAttribute('data-apple', 'true');
+  prefs.appleLook = true;
   if (typeof settingsMenu !== 'undefined' && settingsMenu.classList.contains('open')) {
-    placeAppleSettingsMenu(on);
+    placeAppleSettingsMenu(true);
   }
 }
 
@@ -4041,12 +4041,6 @@ $('optReduceMotion').onchange = e => {
   prefs.reduceMotion = e.target.checked;
   savePrefs();
   applyReduceMotion(prefs.reduceMotion);
-};
-
-$('optAppleLook').onchange = e => {
-  prefs.appleLook = !!e.target.checked;
-  savePrefs();
-  applyAppleLook(prefs.appleLook);
 };
 
 // VAPID public key configurável (opcional via meta tag ou variável); quando vazio, o app registra o SW e salva preferência/estado
@@ -4580,7 +4574,8 @@ document.addEventListener('keydown', e => {
 
 applyTheme(prefs.theme);
 applyReduceMotion(prefs.reduceMotion);
-applyAppleLook(prefs.appleLook);
+applyAppleLook();
+if (appleStoredOff) savePrefsLocalOnly();
 if (prefs.pushEnabled !== false){
   registerServiceWorkerAndSyncPush(false);
   evaluateNotificationPermissionPrompt('open');
