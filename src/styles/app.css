@@ -1910,6 +1910,22 @@ html[data-theme="dark"]:has(body.chat-open){
     border-bottom-color:rgba(255,255,255,.12);
   }
 }
+@media (min-width:681px){
+  :root[data-apple="true"] header{
+    background:#fff;
+    border-bottom:1px solid rgba(60,60,67,.16);
+  }
+  :root[data-apple="true"][data-theme="dark"] header{
+    background:#1c1c1e;
+    border-bottom:1px solid rgba(255,255,255,.14);
+  }
+}
+@media (min-width:681px) and (prefers-color-scheme:dark){
+  :root[data-apple="true"]:not([data-theme="light"]) header{
+    background:#1c1c1e;
+    border-bottom:1px solid rgba(255,255,255,.14);
+  }
+}
 :root[data-apple="true"] .s-item,
 :root[data-apple="true"] .s-tog-row{border-radius:14px}
 :root[data-apple="true"] .unbox-overlay{
