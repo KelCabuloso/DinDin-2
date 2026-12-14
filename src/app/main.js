@@ -5910,14 +5910,18 @@ function updateChatPinnedSummary(){
 let chatHistoryPushed = false;
 function syncChatViewport(animateExpand = false){
   if (!chatView || !chatView.classList.contains('show')) return;
-  if (window.visualViewport){
+  const root = document.documentElement;
+  const mobile = window.matchMedia('(max-width: 680px)').matches;
+  if (!mobile || !window.visualViewport){
+    root.style.removeProperty('--vv-top');
+    root.style.removeProperty('--vvh');
+    root.classList.remove('kb-open');
+  } else {
     const vv = window.visualViewport;
     const keyboard = Math.max(0, Math.round(window.innerHeight - vv.offsetTop - vv.height));
-    const open = keyboard > 60;
-    document.documentElement.style.setProperty('--kb', (open ? keyboard : 0) + 'px');
-    document.documentElement.classList.toggle('kb-open', open);
-    chatView.style.top = '';
-    chatView.style.height = '';
+    root.style.setProperty('--vv-top', Math.max(0, Math.round(vv.offsetTop)) + 'px');
+    root.style.setProperty('--vvh', Math.round(vv.height) + 'px');
+    root.classList.toggle('kb-open', keyboard > 60);
   }
   if (animateExpand){
     requestAnimationFrame(() => {
@@ -5931,6 +5935,10 @@ if (window.visualViewport){
   window.visualViewport.addEventListener('scroll', () => syncChatViewport(false));
 }
 if (chatInput){
+  chatInput.addEventListener('focus', () => {
+    syncChatViewport(false);
+    requestAnimationFrame(() => syncChatViewport(false));
+  });
   chatInput.addEventListener('blur', () => {
     setTimeout(() => syncChatViewport(true), 30);
   });
@@ -6036,6 +6044,7 @@ function closeChatTab(fromPopState = false){
   chatView.style.top = '';
   chatView.style.height = '';
   document.documentElement.style.removeProperty('--vvh');
+  document.documentElement.style.removeProperty('--vv-top');
   document.documentElement.style.removeProperty('--kb');
   document.documentElement.classList.remove('kb-open');
   document.body.classList.remove('chat-open');
