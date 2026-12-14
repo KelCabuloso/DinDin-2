@@ -7802,12 +7802,19 @@ function renderChatReceiptCard(item, headingHtml = 'Adicionado na <b>Home</b>:',
 }
 
 /* Menu amigável de consultas rápidas */
+const CHAT_QUICK_ICO = {
+  clock: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l2.6 1.6"/></svg>',
+  check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg>',
+  down: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v12"/><path d="M7 12l5 5 5-5"/></svg>',
+  star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l1.9 4.2 4.6.5-3.4 3.1.9 4.5L12 14.6 7.9 16.8l.9-4.5L5.4 9.2l4.6-.5z"/></svg>',
+  chart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16"/><rect class="fill" x="5.5" y="12" width="3.2" height="7.5" rx=".6"/><rect class="fill" x="10.4" y="6.5" width="3.2" height="13" rx=".6"/><rect class="fill" x="15.3" y="9.5" width="3.2" height="10" rx=".6"/></svg>'
+};
 const CHAT_QUICK_QUERIES = [
-  { id: 'a_pagar', label: 'A pagar', phrase: 'A pagar', ico: '⏳', icoCls: 'out-pay' },
-  { id: 'pagos', label: 'Pagos', phrase: 'Pagos', ico: '✓', icoCls: 'out-pay' },
-  { id: 'a_receber', label: 'A receber', phrase: 'A receber', ico: '↓', icoCls: 'in-rec' },
-  { id: 'recebidos', label: 'Recebidos', phrase: 'Recebidos', ico: '★', icoCls: 'in-rec' },
-  { id: 'resumo', label: 'Resumo do mês', phrase: 'Resumo do mês', ico: '◈', icoCls: 'sum' }
+  { id: 'a_pagar', label: 'A pagar', phrase: 'A pagar', group: 'Gastos', ico: CHAT_QUICK_ICO.clock, icoCls: 'due' },
+  { id: 'pagos', label: 'Pagos', phrase: 'Pagos', group: 'Gastos', ico: CHAT_QUICK_ICO.check, icoCls: 'done' },
+  { id: 'a_receber', label: 'A receber', phrase: 'A receber', group: 'Entradas', ico: CHAT_QUICK_ICO.down, icoCls: 'wait' },
+  { id: 'recebidos', label: 'Recebidos', phrase: 'Recebidos', group: 'Entradas', ico: CHAT_QUICK_ICO.star, icoCls: 'done' },
+  { id: 'resumo', label: 'Resumo do mês', phrase: 'Resumo do mês', group: '', ico: CHAT_QUICK_ICO.chart, icoCls: 'sum' }
 ];
 
 function hideChatCmdMenu(){
@@ -7834,7 +7841,21 @@ function openChatQueryMenu(filterText = ''){
 
   chatCmdIdx = 0;
   chatCmdMenu.innerHTML = '';
+  let lastGroup = null;
   chatCmdMatches.forEach((item, idx) => {
+    if (item.group !== lastGroup){
+      if (item.group){
+        const head = document.createElement('div');
+        head.className = 'cmd-group';
+        head.textContent = item.group;
+        chatCmdMenu.appendChild(head);
+      } else if (chatCmdMenu.childElementCount){
+        const split = document.createElement('div');
+        split.className = 'cmd-split';
+        chatCmdMenu.appendChild(split);
+      }
+      lastGroup = item.group;
+    }
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'cmd-item' + (idx === 0 ? ' active' : '');
