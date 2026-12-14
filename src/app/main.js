@@ -1589,6 +1589,37 @@ function renderList(kind, ul){
   }
 }
 
+function paintShareRing(el, parts){
+  if (!el) return;
+  const raw = parts.map(p => Math.abs(Number(p.value) || 0));
+  const total = raw.reduce((a, b) => a + b, 0);
+  if (total <= 0){
+    el.style.background = 'color-mix(in srgb, var(--muted) 22%, transparent)';
+    return;
+  }
+  const MIN = 0.045;
+  let w = raw.map(v => v / total);
+  const extra = w.reduce((a, x, i) => a + (raw[i] > 0 && x < MIN ? MIN - x : 0), 0);
+  if (extra > 0){
+    const donors = w.map((x, i) => (raw[i] > 0 && x > MIN ? x - MIN : 0));
+    const donorSum = donors.reduce((a, b) => a + b, 0);
+    w = w.map((x, i) => {
+      if (raw[i] <= 0) return 0;
+      if (x < MIN) return MIN;
+      return donorSum ? x - extra * (donors[i] / donorSum) : x;
+    });
+  }
+  let acc = 0;
+  const stops = [];
+  w.forEach((x, i) => {
+    if (x <= 0) return;
+    const a = (acc * 100).toFixed(2);
+    acc += x;
+    stops.push(`${parts[i].color} ${a}% ${(acc * 100).toFixed(2)}%`);
+  });
+  el.style.background = `conic-gradient(${stops.join(',')})`;
+}
+
 function render(){
   const first = new Map();
   document.querySelectorAll('li[data-id]').forEach(l => first.set(l.dataset.id, l.getBoundingClientRect().top));
@@ -1640,6 +1671,18 @@ function render(){
   const hand = Math.round((got - paid) * 100) / 100;
   setMoney($('rHand'), hand);
   $('rHand').className = hand >= 0 ? 'pos' : 'neg';
+  const handDot = $('rHand') && $('rHand').parentElement.querySelector('.seg-dot');
+  if (handDot) handDot.style.setProperty('--c', hand >= 0 ? 'var(--seg-hand)' : 'var(--red)');
+  paintShareRing($('ringPrev'), [
+    { color: 'var(--seg-in)', value: tIn },
+    { color: 'var(--seg-deb)', value: deb },
+    { color: 'var(--seg-cred)', value: cred }
+  ]);
+  paintShareRing($('ringDone'), [
+    { color: 'var(--seg-got)', value: got },
+    { color: 'var(--seg-paid)', value: paid },
+    { color: hand >= 0 ? 'var(--seg-hand)' : 'var(--red)', value: hand }
+  ]);
   if (typeof updateChatPinnedSummary === 'function') updateChatPinnedSummary();
   if (typeof syncAllChatReceiptsWithItems === 'function') syncAllChatReceiptsWithItems();
 
@@ -6092,6 +6135,7 @@ window.addEventListener('popstate', () => {
 })();
 
 if ($('openChatHdrBtn')) $('openChatHdrBtn').onclick = () => openChatTab(false);
+if ($('openChatFab')) $('openChatFab').onclick = () => openChatTab(false);
 if ($('openChatMenuBtn')) $('openChatMenuBtn').onclick = () => openChatTab(false);
 if ($('tabChatBtn')) $('tabChatBtn').onclick = () => openChatTab(false);
 if ($('tabHomeBtn')) $('tabHomeBtn').onclick = () => closeChatTab(false);

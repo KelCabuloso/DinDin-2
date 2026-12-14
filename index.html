@@ -208,6 +208,9 @@
     </div>
   </div>
 </header>
+<button type="button" class="chat-fab" id="openChatFab" title="Chat" aria-label="Abrir Chat Rápido">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+</button>
 
 <main>
 <div class="mob-top-bar" id="mobTopBar">
@@ -406,15 +409,25 @@
     </div>
     <div class="grp">
       <h3>Previsto</h3>
-      <div class="row"><span>Entradas</span><b id="rIn"></b></div>
-      <div class="row"><span>Gastos no débito / Pix</span><b id="rDeb"></b></div>
-      <div class="row"><span>Gastos no crédito (fatura)</span><b id="rCred"></b></div>
+      <div class="grp-body">
+        <div class="grp-rows">
+          <div class="row"><span><i class="seg-dot" style="--c:var(--seg-in)"></i>Entradas</span><b id="rIn"></b></div>
+          <div class="row"><span><i class="seg-dot" style="--c:var(--seg-deb)"></i>Gastos no débito / Pix</span><b id="rDeb"></b></div>
+          <div class="row"><span><i class="seg-dot" style="--c:var(--seg-cred)"></i>Gastos no crédito (fatura)</span><b id="rCred"></b></div>
+        </div>
+        <div class="ring" id="ringPrev" role="img" aria-label="Proporção do previsto"><span class="ring-hole"></span></div>
+      </div>
     </div>
     <div class="grp">
       <h3>Já realizado</h3>
-      <div class="row"><span>Recebido</span><b id="rGot"></b></div>
-      <div class="row"><span>Pago</span><b id="rPaid"></b></div>
-      <div class="row"><span>Saldo em mãos</span><b id="rHand"></b></div>
+      <div class="grp-body">
+        <div class="grp-rows">
+          <div class="row"><span><i class="seg-dot" style="--c:var(--seg-got)"></i>Recebido</span><b id="rGot"></b></div>
+          <div class="row"><span><i class="seg-dot" style="--c:var(--seg-paid)"></i>Pago</span><b id="rPaid"></b></div>
+          <div class="row"><span><i class="seg-dot" style="--c:var(--seg-hand)"></i>Saldo em mãos</span><b id="rHand"></b></div>
+        </div>
+        <div class="ring" id="ringDone" role="img" aria-label="Proporção do já realizado"><span class="ring-hole"></span></div>
+      </div>
     </div>
 
   </section>

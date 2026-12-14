@@ -7,6 +7,8 @@
   --head:linear-gradient(160deg,#e3edfd,#fff 65%);
   --sh:0 1px 2px rgba(60,64,67,.12),0 6px 16px rgba(60,64,67,.07);
   --tog-off:#d2d6dc; --tog-on:#2eb800;
+  --seg-in:#2e9e50; --seg-deb:#e08a2c; --seg-cred:#7b68ee;
+  --seg-got:#2e9e50; --seg-paid:#e0584f; --seg-hand:#1a73e8;
   --sel-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a6068' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
   color-scheme:light;
 }
@@ -19,6 +21,8 @@
     --head:linear-gradient(160deg,#34405a,#27282c 65%);
     --sh:0 1px 2px rgba(0,0,0,.5),0 6px 16px rgba(0,0,0,.25);
     --tog-off:#4b4e57; --tog-on:#38c70a;
+    --seg-in:#81c995; --seg-deb:#f0b45a; --seg-cred:#b4a6ff;
+    --seg-got:#81c995; --seg-paid:#f6958d; --seg-hand:#8ab4f8;
     --sel-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a9aeb5' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
     color-scheme:dark}
 }
@@ -30,6 +34,8 @@
   --head:linear-gradient(160deg,#34405a,#27282c 65%);
   --sh:0 1px 2px rgba(0,0,0,.5),0 6px 16px rgba(0,0,0,.25);
   --tog-off:#4b4e57; --tog-on:#38c70a;
+  --seg-in:#81c995; --seg-deb:#f0b45a; --seg-cred:#b4a6ff;
+  --seg-got:#81c995; --seg-paid:#f6958d; --seg-hand:#8ab4f8;
   --sel-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a9aeb5' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
   color-scheme:dark}
 *{box-sizing:border-box}
@@ -120,6 +126,12 @@ html.off-month .sob{
 .head h2{margin:0;font-size:17px;font-weight:500}
 .head b{font-size:19px;font-weight:500;font-variant-numeric:tabular-nums}
 .hin .head b{color:var(--green)} .hout .head b{color:var(--red)}
+.hin,.hout{display:grid;grid-template-columns:minmax(0,1fr) auto}
+.hin .head,.hout .head{grid-column:1;grid-row:1;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding-bottom:16px}
+.hin .collapsed-bar-wrap,.hout .collapsed-bar-wrap{grid-column:2;grid-row:1;align-self:center}
+.hin .collapsed-bar,.hout .collapsed-bar{padding:0 18px 0 8px;height:100%}
+.hin .expand-panel-wrap,.hout .expand-panel-wrap{grid-column:1 / -1}
+.hin.open .collapsed-bar-wrap,.hout.open .collapsed-bar-wrap{width:0;min-width:0;overflow:hidden}
 
 /* Animação ajustada: botão "+" sai sem puxar o formulário para cima, e os campos abrem deslizando para baixo */
 .collapsed-bar-wrap{max-height:95px;opacity:1;overflow:hidden;
@@ -132,7 +144,7 @@ html.off-month .sob{
 .f-month-notice-btn{font-size:11.5px;font-weight:600;color:var(--amber);background:color-mix(in srgb,var(--amber) 14%,transparent);padding:3px 9px;border-radius:999px;white-space:nowrap;flex-shrink:0;transition:background .15s,transform .1s}
 .f-month-notice-btn:hover{background:color-mix(in srgb,var(--amber) 24%,transparent)}
 .f-month-notice-btn:active{transform:scale(.95)}
-.btn-expand{width:116px;height:42px;border-radius:999px;background:var(--btn);color:var(--onbtn);
+.btn-expand{width:46px;height:46px;border-radius:50%;background:var(--btn);color:var(--onbtn);
   display:grid;place-items:center;box-shadow:0 2px 6px rgba(26,115,232,.32);transition:filter .15s,transform .15s}
 .btn-expand:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .btn-expand:active{transform:scale(.95)}
@@ -246,7 +258,7 @@ select.cselect-native{position:absolute!important;opacity:0!important;width:0!im
 .col-stack .filters-bar .tog-wrap{display:none}
 .f-group{display:flex;gap:5px;align-items:center;min-width:0}
 .filters-bar .hint{color:var(--muted);font-size:12px;white-space:nowrap}
-.chipbtn{background:var(--s2);border-radius:999px;padding:0 11px;min-height:31px;font-size:12px;font-weight:500;color:var(--muted);white-space:nowrap;flex-shrink:1;box-shadow:none}
+.chipbtn{background:var(--s2);border-radius:999px;padding:0 9px;min-height:26px;font-size:11px;font-weight:500;color:var(--muted);white-space:nowrap;flex-shrink:1;box-shadow:none}
 .chipbtn:hover{background:var(--pbg);color:var(--primary)}
 .chipbtn.on{background:var(--pbg);color:var(--primary);box-shadow:none}
 
@@ -360,9 +372,16 @@ li.menu-open .item-menu{opacity:1;transform:translateY(0) scale(1);pointer-event
 .prog i.over{background:var(--barx)}
 .note{color:var(--muted);font-size:12px;min-height:18px}
 .grp{margin:0 8px 10px;padding:6px 4px;background:var(--s2);border-radius:18px}
-.grp h3{margin:0;padding:6px 12px 2px;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
-.row{display:flex;justify-content:space-between;gap:12px;padding:7px 12px;font-size:14px}
-.row span{color:var(--muted)} .row b{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.grp h3{margin:0;padding:5px 12px 1px;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.grp-body{display:flex;align-items:center;gap:6px;padding:2px 8px 4px 0}
+.grp-rows{flex:1;min-width:0}
+.row{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:4px 10px;font-size:12.5px}
+.row span{display:flex;align-items:center;gap:6px;color:var(--muted);line-height:1.25}
+.row b{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:13px;font-size:13.5px}
+.seg-dot{width:7px;height:7px;border-radius:50%;background:var(--c,var(--muted));flex-shrink:0}
+.ring{width:64px;height:64px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--muted) 22%,transparent)}
+.ring-hole{width:40px;height:40px;border-radius:50%;background:var(--s2)}
 .pos{color:var(--green)} .neg{color:var(--red)}
 
 
@@ -1093,6 +1112,30 @@ html[data-theme="dark"]:has(body.chat-open){
 .chat-hdr-btn:hover{filter:brightness(.96)}
 .chat-hdr-btn:active{transform:scale(.95)}
 .chat-hdr-btn svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.1;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.chat-fab{display:none}
+@media (max-width:680px){
+  .chat-hdr-btn{display:none}
+  .chat-fab{
+    display:grid;place-items:center;position:fixed;z-index:8;
+    right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));
+    width:56px;height:56px;border-radius:50%;
+    background:#2ec4b6;color:#fff;
+    box-shadow:0 8px 22px rgba(32,168,158,.38);
+  }
+  .chat-fab svg{width:26px;height:26px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .chat-fab:active{transform:scale(.94)}
+  body.chat-open .chat-fab{display:none}
+}
+:root[data-theme="light"] .col-stack > .filters-bar,
+:root[data-theme="light"] #filters{
+  border-top:1px solid rgba(60,60,67,.16);
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]) .col-stack > .filters-bar,
+  :root:not([data-theme="dark"]) #filters{
+    border-top:1px solid rgba(60,60,67,.16);
+  }
+}
 @media (max-width:680px){
   .chat-hdr-btn{padding:7px 11px;font-size:12.5px;gap:5px}
 }
@@ -2181,8 +2224,26 @@ html[data-theme="dark"]:has(body.chat-open){
     background:#000!important;
   }
 }
-:root[data-apple="true"] .chat-view .msg{border-radius:20px}
-:root[data-apple="true"] .chat-view .msg.out{color:#fff}
+:root[data-apple="true"] .chat-view .msg{border-radius:18px}
+:root[data-apple="true"] .chat-view .msg.out{
+  color:#fff;
+  border-top-right-radius:5px;
+}
+:root[data-apple="true"] .chat-view .msg.in{border-top-left-radius:5px}
+:root[data-apple="true"] .chat-view .msg.out::after,
+:root[data-apple="true"] .chat-view .msg.in::before{
+  width:16px;height:14px;border:0;background:var(--wa-out);
+}
+:root[data-apple="true"] .chat-view .msg.out::after{
+  top:0;right:-7px;
+  clip-path:polygon(0 0, 100% 0, 72% 42%, 0 70%);
+}
+:root[data-apple="true"] .chat-view .msg.in::before{
+  top:0;left:-7px;background:var(--wa-in);
+  clip-path:polygon(100% 0, 0 0, 28% 42%, 100% 70%);
+}
+:root[data-apple="true"] .chat-view .msg.out .msg-meta{color:rgba(255,255,255,.78)}
+:root[data-apple="true"] .chat-view .msg.out .wa-ticks{fill:rgba(255,255,255,.92)}
 :root[data-apple="true"] .chat-view .wa-top{
   border-bottom:1px solid color-mix(in srgb, white 34%, transparent);
   box-shadow:none;
