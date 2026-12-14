@@ -5923,27 +5923,29 @@ function unlockChatScroll(){
   if (y) window.scrollTo(0, y);
 }
 
+let chatVvLock = false;
 function syncChatViewport(animateExpand = false){
+  if (chatVvLock) return;
   if (!chatView || !chatView.classList.contains('show')) return;
   const root = document.documentElement;
   const mobile = window.matchMedia('(max-width: 680px)').matches;
-  chatView.style.transform = '';
-  chatView.style.top = '';
-  chatView.style.height = '';
   if (!mobile || !window.visualViewport){
+    root.style.removeProperty('--vvh');
     root.style.removeProperty('--kb');
-    root.style.removeProperty('--vv-top');
-    root.style.removeProperty('--vvh');
     root.classList.remove('kb-open');
-  } else {
-    const vv = window.visualViewport;
-    const inset = Math.max(0, Math.round(window.innerHeight - vv.offsetTop - vv.height));
-    const open = inset > 60;
-    root.style.setProperty('--kb', (open ? inset : 0) + 'px');
-    root.style.removeProperty('--vv-top');
-    root.style.removeProperty('--vvh');
-    root.classList.toggle('kb-open', open);
+    chatView.style.transform = '';
+    return;
   }
+  chatVvLock = true;
+  const vv = window.visualViewport;
+  const keyboard = Math.max(0, Math.round(window.innerHeight - vv.height));
+  root.style.setProperty('--vvh', Math.round(vv.height) + 'px');
+  root.style.setProperty('--kb', '0px');
+  root.classList.toggle('kb-open', keyboard > 60);
+  chatView.style.transform = 'none';
+  const drift = chatView.getBoundingClientRect().top;
+  chatView.style.transform = drift < -1 ? `translateY(${Math.round(-drift)}px)` : 'none';
+  chatVvLock = false;
   if (animateExpand){
     requestAnimationFrame(() => {
       if (chatFeed) chatFeed.scrollTop = chatFeed.scrollHeight;
@@ -5956,10 +5958,7 @@ if (window.visualViewport){
   window.visualViewport.addEventListener('scroll', () => syncChatViewport(false));
 }
 if (chatInput){
-  chatInput.addEventListener('focus', () => {
-    syncChatViewport(false);
-    requestAnimationFrame(() => syncChatViewport(false));
-  });
+  chatInput.addEventListener('focus', () => syncChatViewport(false));
   chatInput.addEventListener('blur', () => {
     setTimeout(() => syncChatViewport(true), 30);
   });
@@ -6065,6 +6064,7 @@ function closeChatTab(fromPopState = false){
   chatView.classList.remove('show');
   chatView.style.top = '';
   chatView.style.height = '';
+  chatView.style.transform = '';
   document.documentElement.style.removeProperty('--vvh');
   document.documentElement.style.removeProperty('--vv-top');
   document.documentElement.style.removeProperty('--kb');

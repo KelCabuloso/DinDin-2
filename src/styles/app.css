@@ -691,26 +691,27 @@ html[data-theme="dark"]:has(body.chat-open){
   body.chat-open > .mob-tab-nav{display:none!important}
   html:has(body.chat-open),
   body.chat-open{
+    position:fixed!important;
+    inset:0;
+    width:100%;
+    height:100%!important;
+    overflow:hidden!important;
     background-color:var(--wa-bg,#1c1c1e)!important;
     background-image:var(--wa-doodle)!important;
     background-size:150px 150px!important;
     background-attachment:fixed!important;
     background-repeat:repeat!important;
   }
-  body.chat-open{
-    position:static;
-    top:auto;
-  }
   .chat-view{
-    top:0;left:0;right:0;bottom:0;
-    height:auto;
+    top:0;left:0;right:0;bottom:auto;
+    height:var(--vvh, 100%);
     transform:none;
     background-color:var(--wa-bg);
     background-image:var(--wa-doodle);
     background-size:150px 150px;
     background-attachment:fixed;
   }
-  .chat-shell{height:100%;padding-bottom:var(--kb, 0px)}
+  .chat-shell{height:100%;padding-bottom:0}
   html.kb-open .chat-view .wa-composer{padding-bottom:8px}
 }
 
