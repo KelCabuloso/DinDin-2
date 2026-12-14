@@ -1089,7 +1089,6 @@ html[data-theme="dark"]:has(body.chat-open){
 .chat-hdr-btn:hover{filter:brightness(.96)}
 .chat-hdr-btn:active{transform:scale(.95)}
 .chat-hdr-btn svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.1;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-.chat-hdr-btn .chat-ico-msg{display:none}
 @media (max-width:680px){
   .chat-hdr-btn{padding:7px 11px;font-size:12.5px;gap:5px}
 }
@@ -1674,7 +1673,7 @@ html[data-theme="dark"]:has(body.chat-open){
   --primary:#007aff;
   --pbg:rgba(0,122,255,.14);
   --btn:linear-gradient(180deg,#0a84ff,#007aff);
-  --sh:0 10px 30px rgba(28,28,30,.06);
+  --sh:0 4px 14px rgba(28,28,30,.045);
   --tog-on:#34c759;
 }
 :root[data-apple="true"][data-theme="dark"]{
@@ -1688,7 +1687,7 @@ html[data-theme="dark"]:has(body.chat-open){
   --pbg:rgba(10,132,255,.22);
   --btn:linear-gradient(180deg,#64b5ff,#0a84ff);
   --onbtn:#fff;
-  --sh:0 12px 34px rgba(0,0,0,.28);
+  --sh:0 6px 18px rgba(0,0,0,.16);
 }
 @media (prefers-color-scheme:dark){
   :root[data-apple="true"]:not([data-theme="light"]){
@@ -1702,7 +1701,7 @@ html[data-theme="dark"]:has(body.chat-open){
     --pbg:rgba(10,132,255,.22);
     --btn:linear-gradient(180deg,#64b5ff,#0a84ff);
     --onbtn:#fff;
-    --sh:0 12px 34px rgba(0,0,0,.28);
+    --sh:0 6px 18px rgba(0,0,0,.16);
   }
 }
 :root[data-apple="true"] body{
@@ -1754,7 +1753,53 @@ html[data-theme="dark"]:has(body.chat-open){
 :root[data-apple="true"] .col-stack > #cardIn,
 :root[data-apple="true"] .col-stack > #cardOut{border-radius:28px 28px 0 0}
 :root[data-apple="true"] .col-stack > .lin,
-:root[data-apple="true"] .col-stack > .lout{border-radius:0 0 28px 28px}
+:root[data-apple="true"] .col-stack > .lout{
+  border-radius:0 0 28px 28px;
+  border-top:none;
+  box-shadow:var(--sh);
+}
+:root[data-apple="true"] .chipbtn,
+:root[data-apple="true"] #filters .chipbtn{
+  background:#fff;
+  color:#1c1c1e;
+  border:1px solid rgba(60,60,67,.18);
+  box-shadow:inset 0 0.5px 0 rgba(255,255,255,.95), 0 0 0 0.5px rgba(0,0,0,.04);
+}
+:root[data-apple="true"] .chipbtn.on,
+:root[data-apple="true"] #filters .chipbtn.on{
+  background:#fff;
+  color:var(--primary);
+  border-color:rgba(60,60,67,.28);
+  box-shadow:inset 0 0.5px 0 #fff, 0 1px 2px rgba(0,0,0,.05);
+}
+:root[data-apple="true"][data-theme="dark"] .chipbtn,
+:root[data-apple="true"][data-theme="dark"] #filters .chipbtn{
+  background:#2c2c2e;
+  color:#f5f5f7;
+  border-color:rgba(255,255,255,.18);
+  box-shadow:inset 0 0.5px 0 rgba(255,255,255,.12);
+}
+:root[data-apple="true"][data-theme="dark"] .chipbtn.on,
+:root[data-apple="true"][data-theme="dark"] #filters .chipbtn.on{
+  background:#3a3a3c;
+  color:#64b5ff;
+  border-color:rgba(255,255,255,.28);
+}
+@media (prefers-color-scheme:dark){
+  :root[data-apple="true"]:not([data-theme="light"]) .chipbtn,
+  :root[data-apple="true"]:not([data-theme="light"]) #filters .chipbtn{
+    background:#2c2c2e;
+    color:#f5f5f7;
+    border-color:rgba(255,255,255,.18);
+    box-shadow:inset 0 0.5px 0 rgba(255,255,255,.12);
+  }
+  :root[data-apple="true"]:not([data-theme="light"]) .chipbtn.on,
+  :root[data-apple="true"]:not([data-theme="light"]) #filters .chipbtn.on{
+    background:#3a3a3c;
+    color:#64b5ff;
+    border-color:rgba(255,255,255,.28);
+  }
+}
 :root[data-apple="true"] .card{position:relative;overflow:hidden}
 :root[data-apple="true"]:not([data-reduce-motion="true"]) .card::after{
   content:"";
@@ -1865,16 +1910,6 @@ html[data-theme="dark"]:has(body.chat-open){
     border-bottom-color:rgba(255,255,255,.12);
   }
 }
-:root[data-apple="true"] .chat-hdr-btn .chat-ico{display:none}
-:root[data-apple="true"] .chat-hdr-btn .chat-ico-msg{
-  display:block;
-  width:18px;
-  height:18px;
-  stroke:none;
-  fill:none;
-}
-:root[data-apple="true"] .chat-hdr-btn .chat-ico-msg rect{fill:#30d158;stroke:none}
-:root[data-apple="true"] .chat-hdr-btn .chat-ico-msg path{fill:#fff;stroke:none}
 :root[data-apple="true"] .s-item,
 :root[data-apple="true"] .s-tog-row{border-radius:14px}
 :root[data-apple="true"] .unbox-overlay{
@@ -1882,11 +1917,41 @@ html[data-theme="dark"]:has(body.chat-open){
 }
 :root[data-apple="true"] .unbox-card,
 :root[data-apple="true"] .chat-view .wa-top,
-:root[data-apple="true"] .chat-view .wa-composer,
 :root[data-apple="true"] .chat-view .wa-input-bar{
   background:color-mix(in srgb, var(--surface) 78%, transparent);
   backdrop-filter:blur(24px) saturate(1.6);
   -webkit-backdrop-filter:blur(24px) saturate(1.6);
+}
+:root[data-apple="true"] .chat-view .wa-composer{
+  background:transparent;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  box-shadow:none;
+}
+:root[data-apple="true"] .chat-view .wa-input-pill{
+  background:#fff;
+  border:1px solid rgba(60,60,67,.18);
+  box-shadow:none;
+}
+:root[data-apple="true"] .chat-view input,
+:root[data-apple="true"] .chat-view .wa-input-pill input{
+  background:transparent!important;
+  border:0;
+  border-radius:0;
+  box-shadow:none!important;
+  height:auto;
+  min-height:36px;
+  color:var(--text);
+}
+:root[data-apple="true"][data-theme="dark"] .chat-view .wa-input-pill{
+  background:#2c2c2e;
+  border-color:rgba(255,255,255,.18);
+}
+@media (prefers-color-scheme:dark){
+  :root[data-apple="true"]:not([data-theme="light"]) .chat-view .wa-input-pill{
+    background:#2c2c2e;
+    border-color:rgba(255,255,255,.18);
+  }
 }
 :root[data-apple="true"] .chat-view{
   --wa-header:transparent;
@@ -1897,14 +1962,11 @@ html[data-theme="dark"]:has(body.chat-open){
   --wa-out:#0a84ff;
   --wa-text:var(--text);
   --wa-muted:var(--muted);
-  --wa-input-bg:rgba(255,255,255,.55);
+  --wa-input-bg:#fff;
   --wa-send:#0a84ff;
   --wa-chip-bg:rgba(255,255,255,.62);
   --wa-card-bg:rgba(255,255,255,.5);
-  background:
-    radial-gradient(920px 520px at 0% -8%, rgba(120,186,255,.45), transparent 62%),
-    radial-gradient(720px 460px at 100% 0%, rgba(255,186,140,.28), transparent 58%),
-    linear-gradient(180deg,var(--bg),var(--bg2));
+  background:var(--bg);
   color:var(--text);
 }
 :root[data-apple="true"][data-theme="dark"] .chat-view{
@@ -1925,16 +1987,16 @@ html[data-theme="dark"]:has(body.chat-open){
 }
 :root[data-apple="true"] body.chat-open,
 :root[data-apple="true"]:has(body.chat-open){
-  background:#e7eef8!important;
+  background:#f2f2f7!important;
 }
 :root[data-apple="true"][data-theme="dark"] body.chat-open,
 :root[data-apple="true"][data-theme="dark"]:has(body.chat-open){
-  background:#12141a!important;
+  background:#000!important;
 }
 @media (prefers-color-scheme:dark){
   :root[data-apple="true"]:not([data-theme="light"]) body.chat-open,
   :root[data-apple="true"]:not([data-theme="light"]):has(body.chat-open){
-    background:#12141a!important;
+    background:#000!important;
   }
 }
 :root[data-apple="true"] .chat-view .msg{border-radius:20px}
