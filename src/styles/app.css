@@ -1186,20 +1186,6 @@ html[data-theme="dark"]:has(body.chat-open){
 .chat-hdr-btn:active{transform:scale(.95)}
 .chat-hdr-btn svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.1;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 .chat-fab{display:none}
-@media (max-width:680px){
-  .chat-hdr-btn{display:none}
-  .chat-fab{
-    display:grid;place-items:center;position:fixed;z-index:8;
-    left:50%;right:auto;bottom:calc(18px + env(safe-area-inset-bottom,0px));
-    width:56px;height:56px;border-radius:50%;
-    background:#2ec4b6;color:#fff;
-    box-shadow:none;
-    transform:translateX(-50%);
-  }
-  .chat-fab svg{width:26px;height:26px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
-  .chat-fab:active{transform:translateX(-50%) scale(.94)}
-  body.chat-open .chat-fab{display:none}
-}
 :root[data-theme="light"] .col-stack > .filters-bar,
 :root[data-theme="light"] #filters{
   border-top:1px solid rgba(60,60,67,.16);
