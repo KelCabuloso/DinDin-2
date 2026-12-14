@@ -5908,31 +5908,22 @@ function updateChatPinnedSummary(){
 }
 
 let chatHistoryPushed = false;
-let lastVvHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-let vpAnimTimer = null;
-
 function syncChatViewport(animateExpand = false){
   if (!chatView || !chatView.classList.contains('show')) return;
   if (window.visualViewport){
     const vv = window.visualViewport;
-    const isExpanding = animateExpand || vv.height > lastVvHeight + 40;
-    lastVvHeight = vv.height;
-
-    clearTimeout(vpAnimTimer);
-    if (isExpanding && !prefs.reduceMotion){
-      chatView.classList.add('vp-anim');
-      vpAnimTimer = setTimeout(() => chatView.classList.remove('vp-anim'), 280);
-    } else {
-      chatView.classList.remove('vp-anim');
-    }
-
-    document.documentElement.style.setProperty('--vvh', vv.height + 'px');
-    chatView.style.top = Math.max(0, vv.offsetTop) + 'px';
-    if (window.scrollY !== 0) window.scrollTo(0, 0);
+    const keyboard = Math.max(0, Math.round(window.innerHeight - vv.offsetTop - vv.height));
+    const open = keyboard > 60;
+    document.documentElement.style.setProperty('--kb', (open ? keyboard : 0) + 'px');
+    document.documentElement.classList.toggle('kb-open', open);
+    chatView.style.top = '';
+    chatView.style.height = '';
   }
-  requestAnimationFrame(() => {
-    chatFeed.scrollTop = chatFeed.scrollHeight;
-  });
+  if (animateExpand){
+    requestAnimationFrame(() => {
+      if (chatFeed) chatFeed.scrollTop = chatFeed.scrollHeight;
+    });
+  }
 }
 
 if (window.visualViewport){
@@ -6043,7 +6034,10 @@ function closeChatTab(fromPopState = false){
   if (typeof toggleChatHelpPopover === 'function') toggleChatHelpPopover(false);
   chatView.classList.remove('show');
   chatView.style.top = '';
+  chatView.style.height = '';
   document.documentElement.style.removeProperty('--vvh');
+  document.documentElement.style.removeProperty('--kb');
+  document.documentElement.classList.remove('kb-open');
   document.body.classList.remove('chat-open');
   if ($('tabChatBtn')) $('tabChatBtn').classList.remove('on');
   if ($('tabHomeBtn')) $('tabHomeBtn').classList.add('on');
