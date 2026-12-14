@@ -64,6 +64,10 @@ header{position:sticky;top:0;z-index:5;padding-top:env(safe-area-inset-top,0px);
 #btnSettings .ico-gear{display:none}
 .ico-menu{display:block;stroke:currentColor;stroke-width:2.3;fill:none!important;stroke-linecap:round}
 main{max-width:1360px;margin:20px auto;padding:0 16px 115px}
+html.off-month .col-stack,
+html.off-month .sob{
+  filter:saturate(.35);
+}
 
 /* Colunas independentes + proporção equilibrada entre listas e resumo */
 .cols{display:grid;gap:16px 18px;grid-template-columns:1fr;align-items:start}
@@ -1772,7 +1776,7 @@ html[data-theme="dark"]:has(body.chat-open){
   background:#1c1c1e;
   border:1px solid rgba(255,255,255,.1);
   box-shadow:none;
-  overflow:hidden;
+  overflow:visible;
 }
 :root[data-apple="true"][data-theme="dark"] .col-stack > .card{
   background:transparent;
@@ -1803,7 +1807,7 @@ html[data-theme="dark"]:has(body.chat-open){
     background:#1c1c1e;
     border:1px solid rgba(255,255,255,.1);
     box-shadow:none;
-    overflow:hidden;
+    overflow:visible;
   }
   :root[data-apple="true"]:not([data-theme="light"]) .col-stack > .card{
     background:transparent;
@@ -1864,17 +1868,90 @@ html[data-theme="dark"]:has(body.chat-open){
     box-shadow:none;
   }
 }
-:root[data-apple="true"] .card{position:relative;overflow:hidden}
+:root[data-apple="true"] .card{position:relative;overflow:visible}
+:root[data-apple="true"] .col-stack:has(li.menu-open){z-index:4}
 :root[data-apple="true"]:not([data-reduce-motion="true"]) .card::after{
   content:"";
   position:absolute;
+  z-index:0;
   inset:0 0 auto 0;
   height:46%;
   pointer-events:none;
+  border-radius:inherit;
   background:linear-gradient(105deg, transparent 18%, rgba(255,255,255,.42) 46%, transparent 72%);
   background-size:220% 100%;
   animation:appleSheen 7.5s ease-in-out infinite;
   mask-image:linear-gradient(#000, transparent);
+}
+:root[data-apple="true"] .item-menu,
+:root[data-apple="true"] .cc-pay-more-menu{
+  z-index:6;
+  background:rgba(255,255,255,.78);
+  backdrop-filter:blur(22px) saturate(1.6);
+  -webkit-backdrop-filter:blur(22px) saturate(1.6);
+  border:1px solid rgba(60,60,67,.16);
+}
+:root[data-apple="true"][data-theme="dark"] .item-menu,
+:root[data-apple="true"][data-theme="dark"] .cc-pay-more-menu{
+  background:rgba(44,44,46,.82);
+  border-color:rgba(255,255,255,.14);
+}
+@media (prefers-color-scheme:dark){
+  :root[data-apple="true"]:not([data-theme="light"]) .item-menu,
+  :root[data-apple="true"]:not([data-theme="light"]) .cc-pay-more-menu{
+    background:rgba(44,44,46,.82);
+    border-color:rgba(255,255,255,.14);
+  }
+}
+:root[data-apple="true"] .cselect-popover{
+  border:1px solid rgba(60,60,67,.32);
+  box-shadow:0 12px 34px rgba(0,0,0,.14);
+}
+:root[data-apple="true"][data-theme="dark"] .cselect-popover{
+  border-color:rgba(255,255,255,.16);
+  box-shadow:0 12px 34px rgba(0,0,0,.4);
+}
+@media (prefers-color-scheme:dark){
+  :root[data-apple="true"]:not([data-theme="light"]) .cselect-popover{
+    border-color:rgba(255,255,255,.16);
+    box-shadow:0 12px 34px rgba(0,0,0,.4);
+  }
+}
+:root[data-apple="true"] .modal-backdrop .modal-box,
+:root[data-apple="true"] .modal-backdrop .cc-modal-box,
+:root[data-apple="true"] .modal-backdrop .auth-modal-box,
+:root[data-apple="true"] .modal-backdrop .trash-modal-box,
+:root[data-apple="true"] .modal-backdrop .notif-prompt-box,
+:root[data-apple="true"] .modal-backdrop .wn-ios-sheet{
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(28px) saturate(1.5);
+  -webkit-backdrop-filter:blur(28px) saturate(1.5);
+  border:1px solid rgba(60,60,67,.12);
+  box-shadow:0 18px 48px rgba(0,0,0,.16);
+}
+:root[data-apple="true"][data-theme="dark"] .modal-backdrop .modal-box,
+:root[data-apple="true"][data-theme="dark"] .modal-backdrop .cc-modal-box,
+:root[data-apple="true"][data-theme="dark"] .modal-backdrop .auth-modal-box,
+:root[data-apple="true"][data-theme="dark"] .modal-backdrop .trash-modal-box,
+:root[data-apple="true"][data-theme="dark"] .modal-backdrop .notif-prompt-box,
+:root[data-apple="true"][data-theme="dark"] .modal-backdrop .wn-ios-sheet{
+  background:rgba(44,44,46,.96);
+  color:var(--text);
+  border-color:rgba(255,255,255,.12);
+  box-shadow:0 18px 48px rgba(0,0,0,.5);
+}
+@media (prefers-color-scheme:dark){
+  :root[data-apple="true"]:not([data-theme="light"]) .modal-backdrop .modal-box,
+  :root[data-apple="true"]:not([data-theme="light"]) .modal-backdrop .cc-modal-box,
+  :root[data-apple="true"]:not([data-theme="light"]) .modal-backdrop .auth-modal-box,
+  :root[data-apple="true"]:not([data-theme="light"]) .modal-backdrop .trash-modal-box,
+  :root[data-apple="true"]:not([data-theme="light"]) .modal-backdrop .notif-prompt-box,
+  :root[data-apple="true"]:not([data-theme="light"]) .modal-backdrop .wn-ios-sheet{
+    background:rgba(44,44,46,.96);
+    color:var(--text);
+    border-color:rgba(255,255,255,.12);
+    box-shadow:0 18px 48px rgba(0,0,0,.5);
+  }
 }
 @keyframes appleSheen{
   0%,100%{background-position:120% 0}
@@ -1911,21 +1988,23 @@ html[data-theme="dark"]:has(body.chat-open){
 :root[data-apple="true"] .theme-opt.on{
   background:color-mix(in srgb, white 82%, transparent);
   color:var(--text);
-  box-shadow:0 1px 2px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.85);
+  box-shadow:none;
 }
 :root[data-apple="true"][data-theme="dark"] .theme-opt.on{
   background:rgba(255,255,255,.16);
   color:var(--text);
+  box-shadow:none;
 }
 @media (prefers-color-scheme:dark){
   :root[data-apple="true"]:not([data-theme="light"]) .theme-opt.on{
     background:rgba(255,255,255,.16);
     color:var(--text);
+    box-shadow:none;
   }
 }
-:root[data-apple="true"] .tog-track{width:51px;height:31px}
-:root[data-apple="true"] .tog-thumb{width:27px;height:27px;top:2px;left:2px}
-:root[data-apple="true"] .tog-wrap input:checked + .tog-track .tog-thumb{transform:translateX(20px)}
+:root[data-apple="true"] .tog-track{width:40px;height:24px}
+:root[data-apple="true"] .tog-thumb{width:20px;height:20px;top:2px;left:2px}
+:root[data-apple="true"] .tog-wrap input:checked + .tog-track .tog-thumb{transform:translateX(16px)}
 :root[data-apple="true"] input,
 :root[data-apple="true"] select,
 :root[data-apple="true"] .cselect-btn,
@@ -1958,13 +2037,14 @@ html[data-theme="dark"]:has(body.chat-open){
 }
 :root[data-apple="true"] .btn,
 :root[data-apple="true"] .btn-expand{border-radius:999px}
-:root[data-apple="true"] ul{padding:8px 10px 14px}
+:root[data-apple="true"] ul{padding:8px}
 :root[data-apple="true"] li{
   margin:0 0 8px;
   padding:8px 8px 8px 4px;
-  border-radius:18px;
+  border-radius:19px;
   background:color-mix(in srgb, var(--surface) 55%, transparent);
 }
+:root[data-apple="true"] li:last-child{margin-bottom:0}
 :root[data-apple="true"] .settings-menu{
   border-radius:26px;
   padding:8px 8px 12px;

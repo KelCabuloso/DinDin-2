@@ -1594,6 +1594,7 @@ function render(){
   document.querySelectorAll('li[data-id]').forEach(l => first.set(l.dataset.id, l.getBoundingClientRect().top));
 
   $('month').textContent = new Date(ym.y, ym.m, 1).toLocaleDateString('pt-BR', {month:'long', year:'numeric'});
+  document.documentElement.classList.toggle('off-month', ym.y !== now.getFullYear() || ym.m !== now.getMonth());
   if (typeof syncFormMonthNotices === 'function') syncFormMonthNotices();
   $('undo').disabled = !past.length;
   $('redo').disabled = !future.length;
@@ -3383,6 +3384,28 @@ if ($('mobAllEnd')) $('mobAllEnd').onchange = e => {
   toast(val ? 'Recebidos e pagos vão para o fim das listas' : 'Listas ordenadas só por data');
 };
 
+function playMonthSwap(dir){
+  if (prefs.reduceMotion) return;
+  const cols = document.querySelector('.cols');
+  const monthEl = $('month');
+  const x = dir > 0 ? 42 : -42;
+  const opts = { duration: 340, easing: 'cubic-bezier(.22,1,.36,1)' };
+  if (cols && cols.animate){
+    cols.getAnimations().forEach(a => a.cancel());
+    cols.animate(
+      [{ opacity: .45, transform: `translateX(${x}px)` }, { opacity: 1, transform: 'none' }],
+      opts
+    );
+  }
+  if (monthEl && monthEl.animate){
+    monthEl.getAnimations().forEach(a => a.cancel());
+    monthEl.animate(
+      [{ opacity: 0, transform: `translateX(${dir > 0 ? 10 : -10}px)` }, { opacity: 1, transform: 'none' }],
+      { duration: 280, easing: 'cubic-bezier(.22,1,.36,1)' }
+    );
+  }
+}
+
 function shift(n){
   pendingSettle.forEach(v => clearTimeout(v.timer));
   pendingSettle.clear();
@@ -3390,9 +3413,7 @@ function shift(n){
   ym = {y: d.getFullYear(), m: d.getMonth()};
   ensureFixedForCurrentMonth(false);
   resetForms(); render();
-  if (!prefs.reduceMotion) document.querySelectorAll('.lin,.lout').forEach(el => {
-    if (el.animate) el.animate([{opacity:0, transform:`translateX(${n > 0 ? 18 : -18}px)`},{opacity:1, transform:'none'}], {duration:260, easing:'ease-out'});
-  });
+  playMonthSwap(n);
 }
 $('prev').onclick = () => shift(-1);
 $('next').onclick = () => shift(1);
@@ -3720,9 +3741,7 @@ function goToMonth(targetY, targetM){
   ym = {y: targetY, m: targetM};
   ensureFixedForCurrentMonth(false);
   resetForms(); render();
-  if (!prefs.reduceMotion) document.querySelectorAll('.lin,.lout').forEach(el => {
-    if (el.animate) el.animate([{opacity:0, transform:`translateX(${dir > 0 ? 18 : -18}px)`},{opacity:1, transform:'none'}], {duration:260, easing:'ease-out'});
-  });
+  playMonthSwap(dir);
 }
 
 function renderCalMenu(){
