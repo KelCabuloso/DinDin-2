@@ -5908,44 +5908,18 @@ function updateChatPinnedSummary(){
 }
 
 let chatHistoryPushed = false;
-let chatPageScrollY = 0;
-
-function lockChatScroll(){
-  if (!window.matchMedia('(max-width: 680px)').matches) return;
-  chatPageScrollY = window.scrollY || document.documentElement.scrollTop || 0;
-}
-
-function unlockChatScroll(){
-  const y = chatPageScrollY;
-  chatPageScrollY = 0;
-  document.body.style.top = '';
-  document.body.style.position = '';
-  if (y) window.scrollTo(0, y);
-}
-
-let chatVvLock = false;
 function syncChatViewport(animateExpand = false){
-  if (chatVvLock) return;
   if (!chatView || !chatView.classList.contains('show')) return;
-  const root = document.documentElement;
-  const mobile = window.matchMedia('(max-width: 680px)').matches;
-  if (!mobile || !window.visualViewport){
-    root.style.removeProperty('--vvh');
-    root.style.removeProperty('--kb');
-    root.classList.remove('kb-open');
+  if (window.visualViewport){
+    const vv = window.visualViewport;
+    const keyboard = Math.max(0, Math.round(window.innerHeight - vv.offsetTop - vv.height));
+    const open = keyboard > 60;
+    document.documentElement.style.setProperty('--kb', (open ? keyboard : 0) + 'px');
+    document.documentElement.classList.toggle('kb-open', open);
+    chatView.style.top = '';
+    chatView.style.height = '';
     chatView.style.transform = '';
-    return;
   }
-  chatVvLock = true;
-  const vv = window.visualViewport;
-  const keyboard = Math.max(0, Math.round(window.innerHeight - vv.height));
-  root.style.setProperty('--vvh', Math.round(vv.height) + 'px');
-  root.style.setProperty('--kb', '0px');
-  root.classList.toggle('kb-open', keyboard > 60);
-  chatView.style.transform = 'none';
-  const drift = chatView.getBoundingClientRect().top;
-  chatView.style.transform = drift < -1 ? `translateY(${Math.round(-drift)}px)` : 'none';
-  chatVvLock = false;
   if (animateExpand){
     requestAnimationFrame(() => {
       if (chatFeed) chatFeed.scrollTop = chatFeed.scrollHeight;
@@ -5958,7 +5932,6 @@ if (window.visualViewport){
   window.visualViewport.addEventListener('scroll', () => syncChatViewport(false));
 }
 if (chatInput){
-  chatInput.addEventListener('focus', () => syncChatViewport(false));
   chatInput.addEventListener('blur', () => {
     setTimeout(() => syncChatViewport(true), 30);
   });
@@ -6029,7 +6002,6 @@ function openChatTab(fromDeepLink = false){
   updateChatPinnedSummary();
   chatView.classList.add('show');
   document.body.classList.add('chat-open');
-  lockChatScroll();
   if ($('tabHomeBtn')) $('tabHomeBtn').classList.remove('on');
   if ($('tabChatBtn')) $('tabChatBtn').classList.add('on');
   syncStatusBarTheme(prefs.theme || 'system');
@@ -6070,7 +6042,6 @@ function closeChatTab(fromPopState = false){
   document.documentElement.style.removeProperty('--kb');
   document.documentElement.classList.remove('kb-open');
   document.body.classList.remove('chat-open');
-  unlockChatScroll();
   if ($('tabChatBtn')) $('tabChatBtn').classList.remove('on');
   if ($('tabHomeBtn')) $('tabHomeBtn').classList.add('on');
   syncStatusBarTheme(prefs.theme || 'system');
@@ -8530,6 +8501,8 @@ if (deduplicateFixedItems(items)) save();
 ensureFixedForCurrentMonth(true);
 resetForms();
 render();
+try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch(_) {}
+window.scrollTo(0, 0);
 
 function applyDeepLinkRoute(){
   const reqTab = getRequestedDeepLinkTab();
