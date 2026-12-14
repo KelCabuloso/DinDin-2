@@ -5908,6 +5908,21 @@ function updateChatPinnedSummary(){
 }
 
 let chatHistoryPushed = false;
+let chatPageScrollY = 0;
+
+function lockChatScroll(){
+  if (!window.matchMedia('(max-width: 680px)').matches) return;
+  chatPageScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+  document.body.style.top = `-${chatPageScrollY}px`;
+}
+
+function unlockChatScroll(){
+  const y = chatPageScrollY;
+  chatPageScrollY = 0;
+  document.body.style.top = '';
+  if (y) window.scrollTo(0, y);
+}
+
 function syncChatViewport(animateExpand = false){
   if (!chatView || !chatView.classList.contains('show')) return;
   const root = document.documentElement;
@@ -5919,7 +5934,10 @@ function syncChatViewport(animateExpand = false){
   } else {
     const vv = window.visualViewport;
     const keyboard = Math.max(0, Math.round(window.innerHeight - vv.offsetTop - vv.height));
-    root.style.setProperty('--vv-top', Math.max(0, Math.round(vv.offsetTop)) + 'px');
+    chatView.style.transform = 'none';
+    const drift = chatView.getBoundingClientRect().top;
+    chatView.style.transform = '';
+    root.style.setProperty('--vv-top', (Math.abs(drift) > 0.5 ? Math.round(-drift) : 0) + 'px');
     root.style.setProperty('--vvh', Math.round(vv.height) + 'px');
     root.classList.toggle('kb-open', keyboard > 60);
   }
@@ -6009,6 +6027,7 @@ function openChatTab(fromDeepLink = false){
   updateChatPinnedSummary();
   chatView.classList.add('show');
   document.body.classList.add('chat-open');
+  lockChatScroll();
   if ($('tabHomeBtn')) $('tabHomeBtn').classList.remove('on');
   if ($('tabChatBtn')) $('tabChatBtn').classList.add('on');
   syncStatusBarTheme(prefs.theme || 'system');
@@ -6048,6 +6067,7 @@ function closeChatTab(fromPopState = false){
   document.documentElement.style.removeProperty('--kb');
   document.documentElement.classList.remove('kb-open');
   document.body.classList.remove('chat-open');
+  unlockChatScroll();
   if ($('tabChatBtn')) $('tabChatBtn').classList.remove('on');
   if ($('tabHomeBtn')) $('tabHomeBtn').classList.add('on');
   syncStatusBarTheme(prefs.theme || 'system');

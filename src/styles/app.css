@@ -697,10 +697,15 @@ html[data-theme="dark"]:has(body.chat-open){
     background-attachment:fixed!important;
     background-repeat:repeat!important;
   }
+  body.chat-open{
+    position:fixed;
+    left:0;right:0;width:100%;
+  }
   .chat-view{
     top:0;left:0;right:0;bottom:auto;
     height:var(--vvh, 100dvh);
     transform:translateY(var(--vv-top, 0px));
+    transition:none;
     background-color:var(--wa-bg);
     background-image:var(--wa-doodle);
     background-size:150px 150px;
@@ -1580,10 +1585,20 @@ html[data-theme="dark"]:has(body.chat-open){
     width:100%;
     min-width:0;
   }
-  .f-val, .f-date{
-    flex:1 1 calc(50% - 5px);
+  .f-val{
+    flex:1 1 calc(38% - 5px);
     min-width:0;
-    max-width:calc(50% - 5px);
+    max-width:calc(38% - 5px);
+  }
+  .f-date{
+    flex:1 1 calc(62% - 5px);
+    min-width:0;
+    max-width:calc(62% - 5px);
+  }
+  .f-type{
+    flex:1 1 100%;
+    min-width:0;
+    max-width:100%;
   }
   input[type="date"]{
     width:100%;
@@ -1591,9 +1606,26 @@ html[data-theme="dark"]:has(body.chat-open){
     min-width:0;
     height:42px;
     min-height:42px;
-    padding:0 8px;
-    display:block;
+    padding:0 12px;
+    line-height:42px;
+    display:flex;
+    align-items:center;
     overflow:hidden;
+    -webkit-appearance:none;
+    appearance:none;
+  }
+  input[type="date"]::-webkit-date-and-time-value{
+    text-align:left;
+    margin:0;
+    height:42px;
+    line-height:42px;
+    min-height:42px;
+  }
+  input[type="date"]::-webkit-datetime-edit,
+  input[type="date"]::-webkit-datetime-edit-fields-wrapper{
+    padding:0;
+    height:42px;
+    line-height:normal;
   }
   main{
     margin-top:12px;
