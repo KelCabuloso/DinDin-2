@@ -5913,13 +5913,13 @@ let chatPageScrollY = 0;
 function lockChatScroll(){
   if (!window.matchMedia('(max-width: 680px)').matches) return;
   chatPageScrollY = window.scrollY || document.documentElement.scrollTop || 0;
-  document.body.style.top = `-${chatPageScrollY}px`;
 }
 
 function unlockChatScroll(){
   const y = chatPageScrollY;
   chatPageScrollY = 0;
   document.body.style.top = '';
+  document.body.style.position = '';
   if (y) window.scrollTo(0, y);
 }
 
@@ -5927,19 +5927,22 @@ function syncChatViewport(animateExpand = false){
   if (!chatView || !chatView.classList.contains('show')) return;
   const root = document.documentElement;
   const mobile = window.matchMedia('(max-width: 680px)').matches;
+  chatView.style.transform = '';
+  chatView.style.top = '';
+  chatView.style.height = '';
   if (!mobile || !window.visualViewport){
+    root.style.removeProperty('--kb');
     root.style.removeProperty('--vv-top');
     root.style.removeProperty('--vvh');
     root.classList.remove('kb-open');
   } else {
     const vv = window.visualViewport;
-    const keyboard = Math.max(0, Math.round(window.innerHeight - vv.offsetTop - vv.height));
-    chatView.style.transform = 'none';
-    const drift = chatView.getBoundingClientRect().top;
-    chatView.style.transform = '';
-    root.style.setProperty('--vv-top', (Math.abs(drift) > 0.5 ? Math.round(-drift) : 0) + 'px');
-    root.style.setProperty('--vvh', Math.round(vv.height) + 'px');
-    root.classList.toggle('kb-open', keyboard > 60);
+    const inset = Math.max(0, Math.round(window.innerHeight - vv.offsetTop - vv.height));
+    const open = inset > 60;
+    root.style.setProperty('--kb', (open ? inset : 0) + 'px');
+    root.style.removeProperty('--vv-top');
+    root.style.removeProperty('--vvh');
+    root.classList.toggle('kb-open', open);
   }
   if (animateExpand){
     requestAnimationFrame(() => {

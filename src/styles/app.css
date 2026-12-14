@@ -698,20 +698,19 @@ html[data-theme="dark"]:has(body.chat-open){
     background-repeat:repeat!important;
   }
   body.chat-open{
-    position:fixed;
-    left:0;right:0;width:100%;
+    position:static;
+    top:auto;
   }
   .chat-view{
-    top:0;left:0;right:0;bottom:auto;
-    height:var(--vvh, 100dvh);
-    transform:translateY(var(--vv-top, 0px));
-    transition:none;
+    top:0;left:0;right:0;bottom:0;
+    height:auto;
+    transform:none;
     background-color:var(--wa-bg);
     background-image:var(--wa-doodle);
     background-size:150px 150px;
     background-attachment:fixed;
   }
-  .chat-shell{height:100%;padding-bottom:0}
+  .chat-shell{height:100%;padding-bottom:var(--kb, 0px)}
   html.kb-open .chat-view .wa-composer{padding-bottom:8px}
 }
 
